@@ -66,7 +66,6 @@ a{color:inherit}
 @media(max-width:390px){.intro,.contact{grid-column:1}.intro{min-height:260px}.project-card{min-height:300px}.contact{min-height:260px}.project-card:nth-child(n){grid-column:1}.card-back{padding:20px}.back-points{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-/* Keep project marks clean: the original logo artwork carries its own shape. */
 .project-logo:focus,.project-logo:focus-visible{outline:0;border:0;box-shadow:none}
 @media(min-width:621px) and (max-width:1000px){
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -75,3 +74,24 @@ a{color:inherit}
   .project-card{min-height:clamp(330px,39vw,440px)}
   .contact{grid-column:1 / -1;grid-row:auto;min-height:300px}
 }
+
+.contact .eyebrow::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#7fbf8a}
+
+.contact-link{position:relative}
+.contact-link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.contact-link span{transition:transform .2s}
+.contact-link:hover::after,.contact-link:focus-visible::after{transform:scaleX(1)}
+.contact-link:hover span,.contact-link:focus-visible span{transform:translate(3px,-3px)}
+
+@media(prefers-reduced-motion:no-preference){
+    .contact .eyebrow::before{animation:pulse 2s ease-in-out infinite}
+    .intro>*,.project-card{animation:fade-up .5s ease-out backwards}
+    .intro h1,.project-card:nth-child(2){animation-delay:.06s}
+    .intro-line,.project-card:nth-child(3){animation-delay:.12s}
+    .project-card:nth-child(n+4){animation-delay:.18s}
+}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes fade-up{from{opacity:0;transform:translateY(10px)}}
+
+.card-back{visibility:hidden;transition:visibility 0s .23s}
+.project-card.is-flipped .card-back{visibility:visible;transition-delay:0s}
